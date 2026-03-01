@@ -9,68 +9,54 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0d0d0f;
-    --surface: #131316;
-    --surface2: #1a1a1f;
-    --border: #222228;
-    --border-s: #2a2a32;
-    --text: #e8e6e0;
-    --muted: #6b6875;
-    --faint: #3d3b47;
-    --green: #2ecc71;
-    --green-bg: rgba(46,204,113,0.1);
-    --red: #e74c3c;
-    --red-bg: rgba(231,76,60,0.1);
+    --bg: #0d0d0f; --surface: #131316; --surface2: #1a1a1f;
+    --border: #222228; --border-s: #2a2a32;
+    --text: #e8e6e0; --muted: #6b6875; --faint: #3d3b47;
+    --green: #2ecc71; --green-bg: rgba(46,204,113,0.1);
+    --red: #e74c3c; --red-bg: rgba(231,76,60,0.1);
     --accent: #7c6af7;
-    --mono: 'DM Mono', monospace;
-    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace; --sans: 'DM Sans', sans-serif;
   }
   body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
   .shell { display: grid; grid-template-columns: 210px 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
 
-  /* Header */
   .header { grid-column:1/-1; background:var(--surface); border-bottom:1px solid var(--border); padding:0 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
-  .logo { font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:.1em; display:flex; align-items:center; gap:9px; color:var(--text); }
+  .logo { font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:.1em; display:flex; align-items:center; gap:9px; }
   .logo-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
   .hdr-right { display:flex; align-items:center; gap:12px; }
   .badge { font-family:var(--mono); font-size:10px; padding:3px 9px; border-radius:4px; border:1px solid var(--border-s); background:var(--surface2); color:var(--muted); }
   .badge.live { color:var(--green); border-color:rgba(46,204,113,0.3); background:var(--green-bg); }
   .ts { font-family:var(--mono); font-size:11px; color:var(--muted); }
   .dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--green); margin-right:5px; box-shadow:0 0 6px var(--green); animation:blink 2s infinite; }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
 
-  /* Sidebar */
   .sidebar { border-right:1px solid var(--border); background:var(--surface); padding:20px 0; position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; }
   .sl { font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); padding:0 18px 10px; }
   .cr { padding:9px 18px; display:flex; align-items:center; gap:9px; cursor:pointer; border-left:2px solid transparent; transition:background .12s; }
   .cr:hover { background:var(--surface2); }
   .cr.active { background:var(--surface2); border-left-color:var(--accent); }
-  .ci { width:26px; height:26px; border-radius:50%; background:var(--border-s); flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .ci { width:26px; height:26px; border-radius:50%; background:var(--border-s); flex-shrink:0; overflow:hidden; }
   .ci img { width:100%; height:100%; object-fit:cover; }
   .cn { flex:1; min-width:0; }
-  .cn-name { font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text); }
+  .cn-name { font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .cn-sym { font-family:var(--mono); font-size:10px; color:var(--muted); }
   .cc { font-family:var(--mono); font-size:11px; font-weight:500; }
   .pos { color:var(--green); } .neg { color:var(--red); }
 
-  /* Main */
   .main { padding:24px; display:flex; flex-direction:column; gap:20px; overflow-y:auto; }
 
-  /* Stats */
   .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
   .sc { background:var(--surface); padding:16px 18px; }
   .sl2 { font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:6px; }
-  .sv { font-family:var(--mono); font-size:17px; font-weight:500; color:var(--text); }
+  .sv { font-family:var(--mono); font-size:17px; font-weight:500; }
   .ss { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:2px; }
 
-  /* Card */
   .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
   .ch { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
   .ct { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
   .cb { padding:18px; }
 
-  /* Chart */
-  .big-price { font-family:var(--mono); font-size:34px; font-weight:300; letter-spacing:-.02em; color:var(--text); }
+  .big-price { font-family:var(--mono); font-size:34px; font-weight:300; letter-spacing:-.02em; }
   .pbadge { display:inline-flex; font-family:var(--mono); font-size:12px; font-weight:500; padding:4px 10px; border-radius:4px; margin-top:5px; }
   .pbadge.up { background:var(--green-bg); color:var(--green); }
   .pbadge.dn { background:var(--red-bg); color:var(--red); }
@@ -79,22 +65,19 @@
   .tab.on { background:var(--surface2); color:var(--text); }
   .chart-box { height:210px; margin-top:14px; }
 
-  /* Two col */
   .two { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 
-  /* Table */
   table { width:100%; border-collapse:collapse; }
   thead th { font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:400; text-align:left; padding:9px 14px; border-bottom:1px solid var(--border); }
   thead th:not(:first-child) { text-align:right; }
-  tbody td { padding:11px 14px; border-bottom:1px solid var(--border); font-size:13px; color:var(--text); }
+  tbody td { padding:11px 14px; border-bottom:1px solid var(--border); font-size:13px; }
   tbody tr:last-child td { border-bottom:none; }
   tbody td:not(:first-child) { text-align:right; font-family:var(--mono); }
   tbody tr:hover td { background:var(--surface2); cursor:pointer; }
   .rk { font-family:var(--mono); font-size:11px; color:var(--faint); }
   .tc { display:flex; align-items:center; gap:9px; }
 
-  /* Portfolio */
-  .ptotal { font-family:var(--mono); font-size:26px; font-weight:300; color:var(--text); }
+  .ptotal { font-family:var(--mono); font-size:26px; font-weight:300; }
   .psub { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px; margin-bottom:14px; }
   .hr { display:flex; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); gap:10px; }
   .hr:last-child { border-bottom:none; }
@@ -102,32 +85,26 @@
   .hfill { height:100%; background:var(--accent); border-radius:2px; }
   .hval { font-family:var(--mono); font-size:12px; text-align:right; white-space:nowrap; color:var(--muted); }
 
-  /* News */
   .ni { display:flex; gap:14px; padding:12px 0; border-bottom:1px solid var(--border); cursor:pointer; transition:opacity .15s; }
   .ni:hover { opacity:.65; }
   .ni:last-child { border-bottom:none; }
-  .nth { width:60px; height:44px; border-radius:4px; background:var(--surface2); flex-shrink:0; overflow:hidden; }
-  .nth img { width:100%; height:100%; object-fit:cover; }
+  .nth { width:60px; height:44px; border-radius:4px; background:var(--surface2); flex-shrink:0; }
   .nsrc { font-family:var(--mono); font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); margin-bottom:3px; }
-  .ntit { font-size:13px; font-weight:500; line-height:1.4; color:var(--text); }
+  .ntit { font-size:13px; font-weight:500; line-height:1.4; }
   .ntime { font-family:var(--mono); font-size:10px; color:var(--faint); margin-top:3px; }
 
-  /* Utility */
   .spin { display:inline-block; width:13px; height:13px; border:1.5px solid var(--border-s); border-top-color:var(--muted); border-radius:50%; animation:spin .8s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
   .loading { display:flex; align-items:center; justify-content:center; gap:8px; padding:28px; font-family:var(--mono); font-size:12px; color:var(--faint); }
   ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-thumb { background:var(--border-s); border-radius:3px; }
   @media(max-width:860px) {
-    .shell { grid-template-columns:1fr; }
-    .sidebar { display:none; }
-    .stats { grid-template-columns:1fr 1fr; }
-    .two { grid-template-columns:1fr; }
+    .shell { grid-template-columns:1fr; } .sidebar { display:none; }
+    .stats { grid-template-columns:1fr 1fr; } .two { grid-template-columns:1fr; }
   }
 </style>
 </head>
 <body>
 <div class="shell">
-
   <header class="header">
     <div class="logo"><div class="logo-dot"></div>CRYPTOBASE</div>
     <div class="hdr-right">
@@ -142,10 +119,9 @@
   </aside>
 
   <main class="main">
-
     <div class="stats">
       <div class="sc"><div class="sl2">Market Cap</div><div class="sv" id="g-mcap">—</div><div class="ss" id="g-mcap-s">—</div></div>
-      <div class="sc"><div class="sl2">24h Volume</div><div class="sv" id="g-vol">—</div><div class="ss">global</div></div>
+      <div class="sc"><div class="sl2">24h Volume</div><div class="sv" id="g-vol">—</div><div class="ss">global 24h</div></div>
       <div class="sc"><div class="sl2">BTC Dominance</div><div class="sv" id="g-dom">—</div><div class="ss">of market cap</div></div>
       <div class="sc"><div class="sl2">Active Coins</div><div class="sv" id="g-coins">—</div><div class="ss">tracked</div></div>
     </div>
@@ -153,21 +129,18 @@
     <div class="card">
       <div class="ch">
         <div>
-          <div style="font-size:14px;font-weight:600;margin-bottom:2px;color:var(--text)" id="chart-name">Bitcoin</div>
+          <div style="font-size:14px;font-weight:600;margin-bottom:2px" id="chart-name">Bitcoin</div>
           <div class="ct">Price Chart</div>
         </div>
         <div class="tabs">
-          <button class="tab on" onclick="setTf(this,1,'h1')">1D</button>
-          <button class="tab" onclick="setTf(this,7,'h6')">7D</button>
-          <button class="tab" onclick="setTf(this,30,'h12')">1M</button>
-          <button class="tab" onclick="setTf(this,365,'d1')">1Y</button>
+          <button class="tab on" onclick="setTf(this,'1d',1)">1D</button>
+          <button class="tab" onclick="setTf(this,'1w',7)">7D</button>
+          <button class="tab" onclick="setTf(this,'1M',30)">1M</button>
+          <button class="tab" onclick="setTf(this,'1y',365)">1Y</button>
         </div>
       </div>
       <div class="cb">
-        <div>
-          <div class="big-price" id="chart-price">—</div>
-          <div class="pbadge up" id="chart-chg">—</div>
-        </div>
+        <div><div class="big-price" id="chart-price">—</div><div class="pbadge up" id="chart-chg">—</div></div>
         <div class="chart-box"><canvas id="chart"></canvas></div>
       </div>
     </div>
@@ -191,109 +164,128 @@
     </div>
 
     <div class="card">
-      <div class="ch"><span class="ct">Crypto News</span><span style="font-family:var(--mono);font-size:10px;color:var(--faint)">cryptopanic</span></div>
+      <div class="ch"><span class="ct">Crypto News</span></div>
       <div style="padding:0 18px" id="newslist"><div class="loading"><div class="spin"></div></div></div>
     </div>
-
   </main>
 </div>
 
 <script>
-const COIN_IDS = ['bitcoin','ethereum','solana','binance-coin','xrp','cardano','dogecoin','polkadot'];
-const PORTFOLIO = { bitcoin:0.5, ethereum:3.2, solana:40, 'binance-coin':10 };
-const META = {
-  'bitcoin':     { name:'Bitcoin',  sym:'BTC',  img:'https://assets.coincap.io/assets/icons/btc@2x.png' },
-  'ethereum':    { name:'Ethereum', sym:'ETH',  img:'https://assets.coincap.io/assets/icons/eth@2x.png' },
-  'solana':      { name:'Solana',   sym:'SOL',  img:'https://assets.coincap.io/assets/icons/sol@2x.png' },
-  'binance-coin':{ name:'BNB',      sym:'BNB',  img:'https://assets.coincap.io/assets/icons/bnb@2x.png' },
-  'xrp':         { name:'XRP',      sym:'XRP',  img:'https://assets.coincap.io/assets/icons/xrp@2x.png' },
-  'cardano':     { name:'Cardano',  sym:'ADA',  img:'https://assets.coincap.io/assets/icons/ada@2x.png' },
-  'dogecoin':    { name:'Dogecoin', sym:'DOGE', img:'https://assets.coincap.io/assets/icons/doge@2x.png' },
-  'polkadot':    { name:'Polkadot', sym:'DOT',  img:'https://assets.coincap.io/assets/icons/dot@2x.png' },
-};
-const MOCK = {
-  'bitcoin':     { price:67420,  chg24:2.34,  mcap:1.327e12 },
-  'ethereum':    { price:3521,   chg24:-1.12, mcap:423e9 },
-  'solana':      { price:172.44, chg24:5.67,  mcap:79.3e9 },
-  'binance-coin':{ price:584,    chg24:0.88,  mcap:85.1e9 },
-  'xrp':         { price:0.592,  chg24:-0.44, mcap:33.6e9 },
-  'cardano':     { price:0.481,  chg24:1.21,  mcap:17.1e9 },
-  'dogecoin':    { price:0.162,  chg24:3.45,  mcap:23.4e9 },
-  'polkadot':    { price:7.82,   chg24:-2.10, mcap:10.4e9 },
-};
-const MOCK_NEWS = [
-  { title:'Bitcoin Hits New High as Institutional ETF Inflows Surge', src:'CoinDesk', t:Date.now()/1000-3600 },
-  { title:'Ethereum Layer-2 Networks See Record Transaction Volume', src:'The Block', t:Date.now()/1000-7200 },
-  { title:'Solana DeFi Ecosystem Expands Rapidly in Q1 2026', src:'Decrypt', t:Date.now()/1000-10800 },
-  { title:'Regulators Signal Clearer Global Crypto Framework Ahead', src:'Reuters', t:Date.now()/1000-18000 },
-  { title:'Institutional Crypto Adoption Reaches All-Time High', src:'Bloomberg', t:Date.now()/1000-28800 },
-  { title:'NFT Market Shows Early Signs of Recovery', src:'CoinTelegraph', t:Date.now()/1000-43200 },
+// ── CONFIG ────────────────────────────────────────────────────────────────
+// Binance symbols & metadata
+const COINS = [
+  { id:'bitcoin',   sym:'BTC',  pair:'BTCUSDT',  name:'Bitcoin',  img:'https://assets.coincap.io/assets/icons/btc@2x.png' },
+  { id:'ethereum',  sym:'ETH',  pair:'ETHUSDT',  name:'Ethereum', img:'https://assets.coincap.io/assets/icons/eth@2x.png' },
+  { id:'solana',    sym:'SOL',  pair:'SOLUSDT',  name:'Solana',   img:'https://assets.coincap.io/assets/icons/sol@2x.png' },
+  { id:'bnb',       sym:'BNB',  pair:'BNBUSDT',  name:'BNB',      img:'https://assets.coincap.io/assets/icons/bnb@2x.png' },
+  { id:'xrp',       sym:'XRP',  pair:'XRPUSDT',  name:'XRP',      img:'https://assets.coincap.io/assets/icons/xrp@2x.png' },
+  { id:'cardano',   sym:'ADA',  pair:'ADAUSDT',  name:'Cardano',  img:'https://assets.coincap.io/assets/icons/ada@2x.png' },
+  { id:'dogecoin',  sym:'DOGE', pair:'DOGEUSDT', name:'Dogecoin', img:'https://assets.coincap.io/assets/icons/doge@2x.png' },
+  { id:'polkadot',  sym:'DOT',  pair:'DOTUSDT',  name:'Polkadot', img:'https://assets.coincap.io/assets/icons/dot@2x.png' },
 ];
+const PORTFOLIO = { bitcoin:0.5, ethereum:3.2, solana:40, bnb:10 };
 
-let coins = [], activeCoin = 'bitcoin', activeDays = 1, activeTf = 'h1', chartInst = null, isLive = false;
+// ── STATE ─────────────────────────────────────────────────────────────────
+let enriched = []; // COINS + live price/chg/mcap
+let activeCoin = 'bitcoin';
+let activeTf = '1d';
+let activeDays = 1;
+let chartInst = null;
+let isLive = false;
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
-const bigNum = n => { if(!n)return'—'; if(n>=1e12)return'$'+(n/1e12).toFixed(2)+'T'; if(n>=1e9)return'$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6)return'$'+(n/1e6).toFixed(2)+'M'; return'$'+n.toLocaleString(); };
-const fmtP = n => { if(!n&&n!==0)return'—'; if(n>=1)return'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return'$'+n.toFixed(5); };
+const fmtP = n => { if(n==null)return'—'; if(n>=1)return'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return'$'+n.toFixed(5); };
 const fmtPct = n => (n>=0?'+':'')+n.toFixed(2)+'%';
+const bigNum = n => { if(!n)return'—'; if(n>=1e12)return'$'+(n/1e12).toFixed(2)+'T'; if(n>=1e9)return'$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6)return'$'+(n/1e6).toFixed(2)+'M'; return'$'+n.toLocaleString(); };
 const ago = ts => { const s=Date.now()/1000-ts; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago'; };
 
-function setBadge(live) {
+function setBadge(live, src) {
   isLive = live;
   const b = $('src-badge');
-  b.textContent = live ? '● LIVE · CoinCap' : 'DEMO DATA';
+  b.textContent = live ? '● LIVE · '+src : 'DEMO DATA';
   b.className = live ? 'badge live' : 'badge';
 }
 
-const CC = 'https://api.coincap.io/v2';
-async function ccFetch(path) {
-  const r = await fetch(CC+path);
-  if(!r.ok) throw new Error(r.status);
+// ── BINANCE API ───────────────────────────────────────────────────────────
+const BINANCE = 'https://api.binance.com/api/v3';
+
+async function loadPrices() {
+  // Fetch 24h ticker for all pairs at once
+  const pairs = COINS.map(c=>`"${c.pair}"`).join(',');
+  const url = `${BINANCE}/ticker/24hr?symbols=[${pairs}]`;
+  const r = await fetch(url);
+  if(!r.ok) throw new Error('Binance '+r.status);
   return r.json();
 }
 
+async function loadChart_Binance(pair, interval, limit) {
+  const url = `${BINANCE}/klines?symbol=${pair}&interval=${interval}&limit=${limit}`;
+  const r = await fetch(url);
+  if(!r.ok) throw new Error(r.status);
+  const data = await r.json();
+  // Kline: [openTime, open, high, low, close, ...]
+  return data.map(k => ({ time: k[0], price: parseFloat(k[4]) }));
+}
+
+// ── GLOBAL STATS via CryptoCompare ───────────────────────────────────────
 async function loadGlobal() {
   try {
-    const d = await ccFetch('/assets?limit=100');
-    let totalMcap=0, totalVol=0, btcMcap=0;
-    d.data.forEach(a => {
-      const mc = parseFloat(a.marketCapUsd)||0;
-      totalMcap += mc;
-      totalVol  += parseFloat(a.volumeUsd24Hr)||0;
-      if(a.id==='bitcoin') btcMcap = mc;
-    });
-    $('g-mcap').textContent = bigNum(totalMcap);
-    $('g-mcap-s').textContent = 'top 100';
-    $('g-vol').textContent = bigNum(totalVol);
-    $('g-dom').textContent = (btcMcap/totalMcap*100).toFixed(1)+'%';
-    $('g-coins').textContent = '10,000+';
+    const r = await fetch('https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC,ETH,BNB,SOL,XRP,ADA,DOGE,DOT&tsyms=USD');
+    if(!r.ok) throw 0;
+    const d = await r.json();
+    const coins = Object.values(d.RAW).map(c=>c.USD);
+    const totalMcap = coins.reduce((a,c)=>a+(c.MKTCAP||0),0);
+    const totalVol  = coins.reduce((a,c)=>a+(c.TOTALVOLUME24HTO||0),0);
+    const btcMcap   = d.RAW.BTC?.USD?.MKTCAP || 0;
+    $('g-mcap').textContent   = bigNum(totalMcap);
+    $('g-mcap-s').textContent = 'top coins';
+    $('g-vol').textContent    = bigNum(totalVol);
+    $('g-dom').textContent    = totalMcap>0?(btcMcap/totalMcap*100).toFixed(1)+'%':'—';
+    $('g-coins').textContent  = '10,000+';
   } catch(e) {
-    $('g-mcap').textContent='$2.54T'; $('g-mcap-s').textContent='demo';
-    $('g-vol').textContent='$98.3B'; $('g-dom').textContent='52.3%'; $('g-coins').textContent='13,247';
+    $('g-mcap').textContent='$2.54T'; $('g-mcap-s').textContent='est';
+    $('g-vol').textContent='$98B'; $('g-dom').textContent='52%'; $('g-coins').textContent='10,000+';
   }
 }
 
+// ── LOAD ALL COIN DATA ────────────────────────────────────────────────────
 async function loadCoins() {
   try {
-    const d = await ccFetch('/assets?ids='+COIN_IDS.join(',')+'&limit=20');
-    coins = COIN_IDS.map(id => {
-      const raw = d.data.find(x=>x.id===id);
-      if(!raw) return null;
-      return { id, name:META[id].name, sym:META[id].sym, img:META[id].img,
-        price:parseFloat(raw.priceUsd), chg24:parseFloat(raw.changePercent24Hr),
-        mcap:parseFloat(raw.marketCapUsd), rank:parseInt(raw.rank) };
-    }).filter(Boolean);
-    setBadge(true);
+    const tickers = await loadPrices();
+    // Also get market caps from CryptoCompare
+    let mcaps = {};
+    try {
+      const r = await fetch('https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC,ETH,SOL,BNB,XRP,ADA,DOGE,DOT&tsyms=USD');
+      const d = await r.json();
+      mcaps = { BTC:d.RAW.BTC?.USD?.MKTCAP, ETH:d.RAW.ETH?.USD?.MKTCAP, SOL:d.RAW.SOL?.USD?.MKTCAP, BNB:d.RAW.BNB?.USD?.MKTCAP, XRP:d.RAW.XRP?.USD?.MKTCAP, ADA:d.RAW.ADA?.USD?.MKTCAP, DOGE:d.RAW.DOGE?.USD?.MKTCAP, DOT:d.RAW.DOT?.USD?.MKTCAP };
+    } catch(e) {}
+
+    enriched = COINS.map(coin => {
+      const t = tickers.find(x => x.symbol === coin.pair);
+      return {
+        ...coin,
+        price: t ? parseFloat(t.lastPrice) : 0,
+        chg24: t ? parseFloat(t.priceChangePercent) : 0,
+        mcap:  mcaps[coin.sym] || 0,
+        vol24: t ? parseFloat(t.quoteVolume) : 0,
+      };
+    });
+    setBadge(true, 'Binance');
   } catch(e) {
-    coins = COIN_IDS.map(id => ({ id, name:META[id].name, sym:META[id].sym, img:META[id].img,
-      price:MOCK[id].price, chg24:MOCK[id].chg24, mcap:MOCK[id].mcap, rank:COIN_IDS.indexOf(id)+1 }));
-    setBadge(false);
+    console.error('Price load failed:', e);
+    // fallback mock
+    const MOCK = { bitcoin:{price:67420,chg24:2.34,mcap:1.327e12}, ethereum:{price:3521,chg24:-1.12,mcap:423e9}, solana:{price:172,chg24:5.67,mcap:79e9}, bnb:{price:584,chg24:0.88,mcap:85e9}, xrp:{price:0.592,chg24:-0.44,mcap:33e9}, cardano:{price:0.481,chg24:1.21,mcap:17e9}, dogecoin:{price:0.162,chg24:3.45,mcap:23e9}, polkadot:{price:7.82,chg24:-2.10,mcap:10e9} };
+    enriched = COINS.map(c => ({ ...c, ...(MOCK[c.id]||{price:1,chg24:0,mcap:0}), vol24:0 }));
+    setBadge(false, '');
   }
   renderSidebar(); renderMarket(); renderPortfolio();
   $('ts').textContent = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
 }
 
+// ── RENDER SIDEBAR ────────────────────────────────────────────────────────
 function renderSidebar() {
-  $('sidebar').innerHTML = coins.map(c=>`
+  $('sidebar').innerHTML = enriched.map(c => `
     <div class="cr${c.id===activeCoin?' active':''}" onclick="pick('${c.id}')">
       <div class="ci"><img src="${c.img}" onerror="this.style.display='none'" loading="lazy"></div>
       <div class="cn"><div class="cn-name">${c.name}</div><div class="cn-sym">${c.sym}</div></div>
@@ -301,8 +293,9 @@ function renderSidebar() {
     </div>`).join('');
 }
 
+// ── RENDER MARKET TABLE ───────────────────────────────────────────────────
 function renderMarket() {
-  $('mktbody').innerHTML = coins.map((c,i)=>`
+  $('mktbody').innerHTML = enriched.map((c,i) => `
     <tr onclick="pick('${c.id}')">
       <td><span class="rk">${i+1}</span></td>
       <td><div class="tc">
@@ -315,10 +308,11 @@ function renderMarket() {
     </tr>`).join('');
 }
 
+// ── RENDER PORTFOLIO ──────────────────────────────────────────────────────
 function renderPortfolio() {
   let total=0; const items=[];
   for(const [id,amt] of Object.entries(PORTFOLIO)){
-    const c=coins.find(x=>x.id===id); if(!c) continue;
+    const c=enriched.find(x=>x.id===id); if(!c) continue;
     const val=c.price*amt; total+=val;
     items.push({...c,amt,val});
   }
@@ -336,45 +330,50 @@ function renderPortfolio() {
   }).join('');
 }
 
+// ── CHART ─────────────────────────────────────────────────────────────────
+// Map our tf → Binance interval + limit
+const TF_MAP = {
+  '1d':  { interval:'1h',  limit:24 },
+  '1w':  { interval:'4h',  limit:42 },
+  '1M':  { interval:'1d',  limit:30 },
+  '1y':  { interval:'1w',  limit:52 },
+};
+
 function mockChart(coin, days) {
   const pts=Math.min(days<=1?96:days<=7?168:300,300);
   const now=Date.now(), iv=days*86400000/pts;
-  let p=coin.price*(1-coin.chg24/100*(days/1));
+  let p=coin.price*(1-coin.chg24/100);
   return Array.from({length:pts},(_,i)=>{ p+=(Math.random()-.488)*coin.price*.013; return{time:now-(pts-i)*iv,price:Math.max(p,.001)}; });
 }
 
 async function loadChart() {
-  const coin=coins.find(c=>c.id===activeCoin); if(!coin) return;
+  const coin=enriched.find(c=>c.id===activeCoin); if(!coin) return;
   $('chart-name').textContent=coin.name;
   $('chart-price').textContent=fmtP(coin.price);
   const badge=$('chart-chg');
   badge.textContent=fmtPct(coin.chg24)+' 24h';
   badge.className='pbadge '+(coin.chg24>=0?'up':'dn');
+
   let pts=[];
   try {
     if(!isLive) throw 0;
-    const end=Date.now(), start=end-activeDays*86400000;
-    const d=await ccFetch(`/assets/${activeCoin}/history?interval=${activeTf}&start=${start}&end=${end}`);
-    pts=d.data.map(x=>({time:x.time,price:parseFloat(x.priceUsd)}));
+    const {interval,limit}=TF_MAP[activeTf]||TF_MAP['1d'];
+    pts = await loadChart_Binance(coin.pair, interval, limit);
     if(!pts.length) throw 0;
   } catch(e) { pts=mockChart(coin,activeDays); }
 
-  const stride=Math.max(1,Math.floor(pts.length/200));
-  const s=pts.filter((_,i)=>i%stride===0);
-  const labels=s.map(p=>{ const d=new Date(p.time); return activeDays<=1?d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}):activeDays<=30?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):d.toLocaleDateString('en-US',{month:'short',year:'2-digit'}); });
-  const vals=s.map(p=>p.price);
+  const labels=pts.map(p=>{ const d=new Date(p.time); return activeDays<=1?d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}):activeDays<=30?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):d.toLocaleDateString('en-US',{month:'short',year:'2-digit'}); });
+  const vals=pts.map(p=>p.price);
   const isUp=vals[vals.length-1]>=vals[0];
   const col=isUp?'#2ecc71':'#e74c3c', fill=isUp?'rgba(46,204,113,0.08)':'rgba(231,76,60,0.08)';
+
   if(chartInst) chartInst.destroy();
   chartInst=new Chart($('chart').getContext('2d'),{
     type:'line',
     data:{labels,datasets:[{data:vals,borderColor:col,borderWidth:1.5,pointRadius:0,fill:true,backgroundColor:fill,tension:0.3}]},
     options:{
       responsive:true,maintainAspectRatio:false,
-      plugins:{
-        legend:{display:false},
-        tooltip:{mode:'index',intersect:false,backgroundColor:'#1a1a1f',borderColor:'#222228',borderWidth:1,titleColor:'#6b6875',bodyColor:'#e8e6e0',titleFont:{family:'DM Mono',size:10},bodyFont:{family:'DM Mono',size:12},padding:10,callbacks:{label:ctx=>fmtP(ctx.raw)}}
-      },
+      plugins:{ legend:{display:false}, tooltip:{mode:'index',intersect:false,backgroundColor:'#1a1a1f',borderColor:'#222228',borderWidth:1,titleColor:'#6b6875',bodyColor:'#e8e6e0',titleFont:{family:'DM Mono',size:10},bodyFont:{family:'DM Mono',size:12},padding:10,callbacks:{label:ctx=>fmtP(ctx.raw)}} },
       scales:{
         x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:6,color:'#3d3b47',font:{family:'DM Mono',size:10}}},
         y:{position:'right',grid:{color:'#1a1a1f'},border:{display:false},ticks:{maxTicksLimit:5,color:'#3d3b47',font:{family:'DM Mono',size:10},callback:v=>fmtP(v)}}
@@ -384,25 +383,31 @@ async function loadChart() {
   });
 }
 
+// ── NEWS via CryptoCompare ────────────────────────────────────────────────
 async function loadNews() {
   let items=[];
   try {
-    if(!isLive) throw 0;
-    const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent('https://cryptopanic.com/news/rss/')}`;
-    const r=await fetch(proxy); const d=await r.json();
-    const xml=new DOMParser().parseFromString(d.contents,'text/xml');
-    const entries=Array.from(xml.querySelectorAll('item')).slice(0,6);
-    items=entries.map(el=>({
-      title:el.querySelector('title')?.textContent||'',
-      src:el.querySelector('source')?.textContent||'CryptoPanic',
-      t:new Date(el.querySelector('pubDate')?.textContent).getTime()/1000||Date.now()/1000,
-      url:el.querySelector('link')?.textContent||'#'
+    const r=await fetch('https://min-api.cryptocompare.com/data/v2/news/?lang=EN&limit=6');
+    if(!r.ok) throw 0;
+    const d=await r.json();
+    items=(d.Data||[]).slice(0,6).map(n=>({
+      title:n.title, src:n.source_info?.name||n.source,
+      t:n.published_on, url:n.url, img:n.imageurl
     }));
-    if(!items.length) throw 0;
-  } catch(e) { items=MOCK_NEWS.map(n=>({...n,url:'#'})); }
+  } catch(e) {
+    items=[
+      {title:'Bitcoin Hits New High as Institutional ETF Inflows Surge',src:'CoinDesk',t:Date.now()/1000-3600,url:'#',img:null},
+      {title:'Ethereum Layer-2 Networks See Record Transaction Volume',src:'The Block',t:Date.now()/1000-7200,url:'#',img:null},
+      {title:'Solana DeFi Ecosystem Expands Rapidly in Q1 2026',src:'Decrypt',t:Date.now()/1000-10800,url:'#',img:null},
+      {title:'Regulators Signal Clearer Global Crypto Framework Ahead',src:'Reuters',t:Date.now()/1000-18000,url:'#',img:null},
+      {title:'Institutional Crypto Adoption Reaches All-Time High',src:'Bloomberg',t:Date.now()/1000-28800,url:'#',img:null},
+      {title:'NFT Market Shows Early Signs of Recovery',src:'CoinTelegraph',t:Date.now()/1000-43200,url:'#',img:null},
+    ];
+  }
   $('newslist').innerHTML=items.map(n=>`
     <div class="ni" onclick="window.open('${n.url}','_blank')">
-      <div class="nth"></div>
+      <div class="nth">${n.img?`<img src="${n.img}" style="width:100%;height:100%;object-fit:cover;border-radius:4px" onerror="this.style.display='none'" loading="lazy">`:''}
+      </div>
       <div style="flex:1;min-width:0">
         <div class="nsrc">${n.src||'News'}</div>
         <div class="ntit">${n.title}</div>
@@ -411,19 +416,21 @@ async function loadNews() {
     </div>`).join('');
 }
 
+// ── INTERACTIONS ──────────────────────────────────────────────────────────
 function pick(id) { activeCoin=id; renderSidebar(); loadChart(); }
-function setTf(btn,days,tf) {
-  activeDays=days; activeTf=tf;
+function setTf(btn,tf,days) {
+  activeTf=tf; activeDays=days;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
   btn.classList.add('on'); loadChart();
 }
 
+// ── BOOT ──────────────────────────────────────────────────────────────────
 async function boot() {
-  await Promise.all([loadGlobal(),loadCoins()]);
+  await Promise.all([loadGlobal(), loadCoins()]);
   await loadChart();
   loadNews();
-  setInterval(()=>loadCoins().then(()=>loadChart()),30000);
-  setInterval(loadGlobal,60000);
+  setInterval(()=>loadCoins().then(()=>loadChart()), 30000);
+  setInterval(loadGlobal, 60000);
 }
 boot();
 </script>
